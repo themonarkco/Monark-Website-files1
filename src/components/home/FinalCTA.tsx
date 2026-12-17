@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -10,6 +10,9 @@ interface FinalCTAProps {
 }
 
 export function FinalCTA({ onStartConversation }: FinalCTAProps) {
+  const [showContactOptions, setShowContactOptions] = useState(false);
+
+  const containerRef = useRef<HTMLDivElement>(null); {
   const containerRef = useRef<HTMLDivElement>(null);
   const desktopCardRef = useRef<HTMLDivElement>(null);
   const mobileCardRef = useRef<HTMLDivElement>(null);
