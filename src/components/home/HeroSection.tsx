@@ -193,7 +193,7 @@ export function HeroSection({ onSayHi }: HeroSectionProps) {
           className="hidden lg:flex flex-col gap-4 items-start absolute left-[32px] top-[240px] xl:top-[260px] max-w-[392px] z-25 px-2"
         >
           <p className="font-dm-sans font-normal text-[17px] xl:text-[20px] text-white uppercase leading-[1.3] tracking-wide">
-            We define what a business stands for and brings it to life.
+            We turn businesses into brands that stand apart.
           </p>
           <button
             onClick={handleSayHiClick}
@@ -298,7 +298,7 @@ export function HeroSection({ onSayHi }: HeroSectionProps) {
         className="lg:hidden flex flex-col items-center gap-3 relative z-30 px-4 text-center max-w-[340px] mx-auto my-6"
       >
         <p className="font-dm-sans font-normal text-[13px] sm:text-[15px] text-white uppercase leading-[1.3] tracking-wide">
-          WE DEFINE WHAT A BUSINESS STANDS FOR AND BRINGS IT TO LIFE.
+          We turn businesses into brands that stand apart.
         </p>
         <button
           onClick={handleSayHiClick}
