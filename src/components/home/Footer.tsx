@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useEffect, useRef } from "react";
@@ -103,8 +104,10 @@ export function Footer() {
               HQ OFFICE
             </span>
             <div className="font-dm-sans font-normal text-[#8E8E93] text-[15px] leading-[1.5]">
-              <p>Imperial Registry Suite 401</p>
-              <p>40.7128° N, 74.0060° W</p>
+              <p>3rd Floor, AG Tower</p>
+              <p>Beltola, Guwahati</p>
+              <p>Kamrup Metro, Assam – 781028</p>
+              <p>India</p>
             </div>
           </div>
 
@@ -118,10 +121,10 @@ export function Footer() {
                 SECURE COMMUNICATIONS
               </span>
               <a
-                href="mailto:hello@monark.agency"
+                href="mailto:themonark.co@gmail.com"
                 className="text-[16px] hover:underline"
               >
-                hello@monark.agency
+                themonark.co@gmail.com
               </a>
             </div>
             <div className="flex gap-4 items-center text-[13px] text-white">
@@ -144,10 +147,10 @@ export function Footer() {
           className="border-t border-white/10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4"
         >
           <p className="font-dm-sans font-normal text-[#444446] text-[10px] uppercase">
-            © 2024 MONARK AGENCY. ALL RIGHTS RESERVED.
+            © 2026 MONARK. ALL RIGHTS RESERVED.
           </p>
           <div className="flex items-center gap-2 text-[#F5C518] font-unbounded font-bold text-[10px] uppercase tracking-wider">
-            <span>LAT 26.1445° N, SPEC: 01-SOVEREIGN</span>
+            <span>GUWAHATI, ASSAM · INDIA</span>
             <div className="w-[4px] h-[4px] rounded-[2px] bg-[#F5C518]" />
           </div>
         </div>
