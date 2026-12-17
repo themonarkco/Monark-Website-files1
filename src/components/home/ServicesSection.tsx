@@ -105,6 +105,7 @@ const servicesData: ServiceCard[] = [
 
 export function ServicesSection({ onBookCall }: ServicesSectionProps) {
   const [activeModal, setActiveModal] = useState<ServiceCard | null>(null);
+  const [activeService, setActiveService] = useState<string | null>(null);
   const [spotlightPos, setSpotlightPos] = useState<{ [key: string]: { x: number; y: number } }>({});
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>, title: string) => {
@@ -153,7 +154,121 @@ export function ServicesSection({ onBookCall }: ServicesSectionProps) {
           </p>
         </div>
 
-        {/* 4 Cards Grid Sized 431px x 654px per Figma Node 560:6190 */}
+        
+{/* Compact Expandable Services Grid */}
+<div className="grid grid-cols-1 md:grid-cols-2 gap-5 lg:gap-7 w-full max-w-[960px] mx-auto pt-4">
+  {servicesData.map((card) => {
+    const pos = spotlightPos[card.title] || { x: 0, y: 0 };
+    const isExpanded = activeService === card.title;
+
+    return (
+      <div
+        key={card.title}
+        onMouseMove={(e) => handleMouseMove(e, card.title)}
+        className={`relative overflow-hidden rounded-[20px] border bg-gradient-to-b from-[#1C1A0A] via-[#141410] to-[#0E0E11] transition-all duration-500 ${
+          isExpanded
+            ? "border-[#F5C518] shadow-[0px_25px_60px_rgba(245,197,24,0.12)]"
+            : "border-[rgba(245,197,24,0.2)] hover:border-[#F5C518]"
+        }`}
+      >
+        {/* Spotlight Effect */}
+        <div
+          className="pointer-events-none absolute -inset-px opacity-0 hover:opacity-100 transition-opacity duration-300"
+          style={{
+            background: `radial-gradient(400px circle at ${pos.x}px ${pos.y}px, rgba(245,197,24,0.12), transparent 80%)`,
+          }}
+        />
+
+        {/* Clickable Compact Header */}
+        <button
+          type="button"
+          onClick={() =>
+            setActiveService(isExpanded ? null : card.title)
+          }
+          aria-expanded={isExpanded}
+          className="relative z-10 w-full flex items-center gap-5 p-5 sm:p-7 text-left cursor-pointer"
+        >
+          {/* Icon */}
+          <div
+            className="relative shrink-0 flex items-center justify-center"
+            style={{
+              width: 64,
+              height: 64,
+            }}
+          >
+            <Image
+              src={card.icon}
+              alt={card.title}
+              width={card.iconWidth}
+              height={card.iconHeight}
+              className="object-contain max-w-full max-h-full"
+            />
+          </div>
+
+          {/* Number and Heading */}
+          <div className="flex-1 min-w-0">
+            <span className="block font-unbounded font-bold text-[#F5C518] text-[11px] mb-2">
+              {card.number}
+            </span>
+
+            <h3 className="font-unbounded font-black text-white text-[16px] sm:text-[19px] leading-tight">
+              {card.title}
+            </h3>
+          </div>
+
+          {/* Expand Indicator */}
+          <span
+            className={`shrink-0 flex items-center justify-center w-9 h-9 rounded-full border border-[#F5C518]/40 text-[#F5C518] text-xl transition-transform duration-300 ${
+              isExpanded ? "rotate-45 bg-[#F5C518] text-black" : ""
+            }`}
+          >
+            +
+          </span>
+        </button>
+
+        {/* Expandable Service Details */}
+        <div
+          className={`grid transition-all duration-500 ease-in-out ${
+            isExpanded
+              ? "grid-rows-[1fr] opacity-100"
+              : "grid-rows-[0fr] opacity-0"
+          }`}
+        >
+          <div className="overflow-hidden">
+            <div className="px-5 sm:px-7 pb-6 pt-1 relative z-10">
+              <p className="font-dm-sans text-white/70 text-[14px] leading-[1.7]">
+                {card.desc}
+              </p>
+
+              {/* Service Tags */}
+              <div className="flex flex-wrap gap-2 mt-5">
+                {card.tags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="px-3 py-1.5 rounded-[6px] bg-[rgba(245,197,24,0.1)] border border-[rgba(245,197,24,0.2)] text-[#F5C518] font-dm-sans text-[11px] sm:text-[12px]"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+
+              {/* Explore Button */}
+              <button
+                type="button"
+                onClick={() => setActiveModal(card)}
+                className="w-full h-[46px] rounded-full bg-[#F5C518] text-black font-dm-sans font-bold text-[11px] uppercase tracking-wider flex items-center justify-between px-6 hover:bg-[#FFD004] transition-all cursor-pointer mt-6"
+              >
+                <span>EXPLORE</span>
+                <ArrowRight size={16} />
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  })}
+</div>
+
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12 w-full max-w-[960px] mx-auto pt-4 justify-items-center">
           {servicesData.map((card) => {
             const pos = spotlightPos[card.title] || { x: 0, y: 0 };
