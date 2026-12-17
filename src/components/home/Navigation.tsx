@@ -20,8 +20,10 @@ export function Navigation({ onBookCall, className = "" }: NavigationProps) {
     }
   };
 
-  const handleBookCall = onBookCall || (() => scrollTo("final-cta"));
-
+  const handleBookCall = () => {
+  window.location.href =
+    "mailto:themonark.co@gmail.com?subject=Book%20a%20Call%20with%20MONARK";
+};
   return (
     <header
       className={`fixed top-0 left-0 w-full z-50 backdrop-blur-md bg-zinc-950/85 border-b border-zinc-800/40 select-none transition-all ${className}`}
