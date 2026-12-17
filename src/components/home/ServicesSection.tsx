@@ -156,7 +156,7 @@ export function ServicesSection({ onBookCall }: ServicesSectionProps) {
 
         
 {/* Compact Expandable Services Grid */}
-<div className="grid grid-cols-1 md:grid-cols-2 gap-5 lg:gap-7 w-full max-w-[960px] mx-auto pt-4">
+<div className="grid grid-cols-1 md:grid-cols-2 items-start gap-5 lg:gap-7 w-full max-w-[960px] mx-auto pt-4">
   {servicesData.map((card) => {
     const pos = spotlightPos[card.title] || { x: 0, y: 0 };
     const isExpanded = activeService === card.title;
