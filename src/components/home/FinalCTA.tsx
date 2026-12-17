@@ -12,7 +12,6 @@ interface FinalCTAProps {
 export function FinalCTA({ onStartConversation }: FinalCTAProps) {
   const [showContactOptions, setShowContactOptions] = useState(false);
 
-  const containerRef = useRef<HTMLDivElement>(null); {
   const containerRef = useRef<HTMLDivElement>(null);
   const desktopCardRef = useRef<HTMLDivElement>(null);
   const mobileCardRef = useRef<HTMLDivElement>(null);
@@ -130,9 +129,9 @@ export function FinalCTA({ onStartConversation }: FinalCTAProps) {
     return () => ctx.revert();
   }, []);
 
-  const handleClick = onStartConversation || (() => {
-    window.location.href = "mailto:themonark.co@gmail.com?subject=Start%20a%20Conversation";
-  });
+    const handleClick = () => {
+    setShowContactOptions(true);
+  };
 
   return (
     <section
@@ -379,7 +378,51 @@ export function FinalCTA({ onStartConversation }: FinalCTAProps) {
             </span>
           </button>
         </div>
-      </div>
+            </div>
+
+      {showContactOptions && (
+        <div
+          className="fixed inset-0 z-[200] flex items-center justify-center bg-black/80 backdrop-blur-sm px-5"
+          onClick={() => setShowContactOptions(false)}
+        >
+          <div
+            className="relative w-full max-w-[400px] rounded-2xl border border-[#f5c518]/30 bg-[#090909] p-7 shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              onClick={() => setShowContactOptions(false)}
+              className="absolute right-4 top-3 text-2xl text-white/60 hover:text-white"
+              aria-label="Close contact options"
+            >
+              ×
+            </button>
+
+            <h3 className="font-unbounded text-xl font-bold text-white">
+              LET&apos;S TALK.
+            </h3>
+
+            <p className="mt-2 text-sm text-white/60">
+              Choose how you would like to connect with MONARK.
+            </p>
+
+            <div className="mt-7 flex flex-col gap-3">
+              <a
+                href="tel:+919678343296"
+                className="flex h-12 items-center justify-center rounded-lg bg-[#f5c518] font-bold text-black transition hover:bg-[#ffd004]"
+              >
+                CALL MONARK · +91 96783 43296
+              </a>
+
+              <a
+                href="mailto:themonark.co@gmail.com?subject=Start%20a%20Conversation"
+                className="flex h-12 items-center justify-center rounded-lg border border-[#f5c518] font-bold text-[#f5c518] transition hover:bg-[#f5c518] hover:text-black"
+              >
+                EMAIL MONARK
+              </a>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }
