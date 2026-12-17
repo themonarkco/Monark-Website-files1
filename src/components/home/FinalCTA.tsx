@@ -128,7 +128,7 @@ export function FinalCTA({ onStartConversation }: FinalCTAProps) {
   }, []);
 
   const handleClick = onStartConversation || (() => {
-    window.location.href = "mailto:hello@monarch.agency?subject=Start%20a%20Conversation";
+    window.location.href = "mailto:themonark.co@gmail.com?subject=Start%20a%20Conversation";
   });
 
   return (
