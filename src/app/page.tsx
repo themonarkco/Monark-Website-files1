@@ -48,12 +48,13 @@ export default function HomePage() {
           {/* Beat 5: Final CTA (Desktop Canvas / Mobile Frosted Message Shield) */}
           <FinalCTA />
 
+        
           {/* Beat 6: Footer */}
           <Footer />
         </main>
-              </SmoothScroll>
+      </SmoothScroll>
 
-        <FloatingWhatsApp />
-      </div>
+      <FloatingWhatsApp />
+    </div>
   );
 }
