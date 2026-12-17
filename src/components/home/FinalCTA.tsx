@@ -35,9 +35,10 @@ export function FinalCTA({ onStartConversation }: FinalCTAProps) {
       const desktopTl = gsap.timeline({
         scrollTrigger: {
           trigger: containerRef.current,
-          start: "top 85%",
-          end: "center center",
-          scrub: 1.2,
+          start: "top 90%",
+end: "bottom 20%",
+scrub: 0.8,
+invalidateOnRefresh: true,
         },
       });
 
@@ -113,9 +114,10 @@ export function FinalCTA({ onStartConversation }: FinalCTAProps) {
       const mobileTl = gsap.timeline({
         scrollTrigger: {
           trigger: containerRef.current,
-          start: "top 80%",
-          end: "center center",
-          scrub: 1,
+          start: "top 90%",
+end: "bottom 20%",
+scrub: 0.8,
+invalidateOnRefresh: true,
         },
       });
 
