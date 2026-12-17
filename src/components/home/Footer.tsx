@@ -120,12 +120,21 @@ export function Footer() {
               <span className="text-[11px] uppercase tracking-wider">
                 SECURE COMMUNICATIONS
               </span>
-              <a
-                href="mailto:themonark.co@gmail.com"
-                className="text-[16px] hover:underline"
-              >
-                themonark.co@gmail.com
-              </a>
+              
+<a
+  href="mailto:themonark.co@gmail.com"
+  className="text-[16px] hover:underline"
+>
+  themonark.co@gmail.com
+</a>
+
+<a
+  href="tel:+919678343296"
+  className="mt-2 block text-[16px] hover:underline"
+>
+  +91 96783 43296
+</a>
+
             </div>
             <div className="flex gap-4 items-center text-[13px] text-white">
               <a href="#" className="hover:text-[#F5C518] transition-colors">
