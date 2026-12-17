@@ -51,7 +51,9 @@ export default function HomePage() {
           {/* Beat 6: Footer */}
           <Footer />
         </main>
-      </SmoothScroll>
-    </div>
+              </SmoothScroll>
+
+        <FloatingWhatsApp />
+      </div>
   );
 }
