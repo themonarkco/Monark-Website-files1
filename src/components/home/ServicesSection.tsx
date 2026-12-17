@@ -269,78 +269,7 @@ export function ServicesSection({ onBookCall }: ServicesSectionProps) {
   })}
 </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12 w-full max-w-[960px] mx-auto pt-4 justify-items-center">
-          {servicesData.map((card) => {
-            const pos = spotlightPos[card.title] || { x: 0, y: 0 };
-            return (
-              <div
-                key={card.title}
-                onMouseMove={(e) => handleMouseMove(e, card.title)}
-                className="w-full max-w-[431px] min-h-[654px] rounded-[24px] p-8 lg:p-[48px] bg-gradient-to-b from-[#1C1A0A] via-1/2 via-[#141410] to-[#0E0E11] border border-[rgba(245,197,24,0.2)] shadow-[0px_40px_80px_0px_rgba(0,0,0,0.8)] flex flex-col justify-between transition-all duration-300 hover:border-[#F5C518] hover:shadow-[0px_40px_80px_0px_rgba(245,197,24,0.18)] group relative overflow-hidden"
-              >
-                {/* Radial Spotlight Glow Follower */}
-                <div
-                  className="pointer-events-none absolute -inset-px opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-[24px]"
-                  style={{
-                    background: `radial-gradient(400px circle at ${pos.x}px ${pos.y}px, rgba(245, 197, 24, 0.15), transparent 80%)`,
-                  }}
-                />
-              <div className="flex flex-col gap-6">
-                
-                {/* Header with full-scale artwork icon and number */}
-                <div className="flex items-start justify-between w-full min-h-[115px]">
-                  <div
-                    className="relative flex items-center justify-start shrink-0"
-                    style={{ width: card.iconWidth, height: card.iconHeight }}
-                  >
-                    <Image
-                      src={card.icon}
-                      alt={card.title}
-                      width={card.iconWidth}
-                      height={card.iconHeight}
-                      className="object-contain"
-                    />
-                  </div>
-                  <span className="font-unbounded font-bold text-[#F5C518] text-[14px]">
-                    {card.number}
-                  </span>
-                </div>
-
-                {/* Service Title */}
-                <h3 className="font-unbounded font-black text-white text-[26px] lg:text-[30px] leading-[1.1] pt-1">
-                  {card.title}
-                </h3>
-
-                {/* Service Description */}
-                <p className="font-dm-sans font-normal text-white/70 text-[14.5px] lg:text-[15px] leading-[1.65]">
-                  {card.desc}
-                </p>
-
-                {/* Tags */}
-                <div className="flex flex-wrap gap-2 pt-1">
-                  {card.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="px-3 py-1.5 rounded-[6px] bg-[rgba(245,197,24,0.1)] border border-[rgba(245,197,24,0.2)] text-[#F5C518] font-dm-sans text-[12px] whitespace-nowrap"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              {/* Full-width Explore CTA */}
-              <button
-                onClick={() => setActiveModal(card)}
-                className="w-full h-[48px] rounded-full bg-[#F5C518] text-black font-dm-sans font-bold text-[11px] uppercase tracking-wider flex items-center justify-between px-7 hover:bg-[#FFD004] transition-all cursor-pointer mt-8 hover:scale-[1.02] active:scale-[0.98]"
-              >
-                <span>EXPLORE</span>
-                <ArrowRight size={16} />
-              </button>
-            </div>
-            );
-          })}
-        </div>
+        
 
         {/* Bottom Conversion Bar (Figma Node 559:5930) */}
         <div className="w-full border-t border-[rgba(245,197,24,0.15)] pt-10 sm:pt-12 flex flex-col sm:flex-row items-center justify-between gap-6">
