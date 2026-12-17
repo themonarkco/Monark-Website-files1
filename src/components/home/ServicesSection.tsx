@@ -242,7 +242,7 @@ export function ServicesSection({ onBookCall }: ServicesSectionProps) {
             onClick={handleBookCallClick}
             className="w-full sm:w-auto h-[52px] px-10 rounded-full bg-[#F5C518] text-[#1D1D1D] font-arimo font-bold text-[12px] sm:text-[13px] tracking-[1.3px] uppercase hover:bg-[#FFD004] transition-all cursor-pointer whitespace-nowrap shadow-lg hover:scale-105 active:scale-95"
           >
-            Book a Call
+           Get a Call
           </button>
         </div>
       </div>
