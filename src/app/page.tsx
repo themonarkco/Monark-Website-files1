@@ -10,6 +10,7 @@ import { ServicesSection } from "@/components/home/ServicesSection";
 import { ProcessSection } from "@/components/home/ProcessSection";
 import { FinalCTA } from "@/components/home/FinalCTA";
 import { Footer } from "@/components/home/Footer";
+import { FloatingWhatsApp } from "@/components/home/FloatingWhatsApp";
 
 export default function HomePage() {
   // Only the Logo Loader plays automatically on initial page visit.
