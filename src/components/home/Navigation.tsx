@@ -20,9 +20,7 @@ export function Navigation({ onBookCall, className = "" }: NavigationProps) {
     }
   };
 
-  const handleBookCall = () => {
-  window.location.href =
-    "mailto:themonark.co@gmail.com?subject=Book%20a%20Call%20with%20MONARK";
+  const handleBookCall = onBookCall || (() => scrollTo("final-cta"));
 };
   return (
     <header
