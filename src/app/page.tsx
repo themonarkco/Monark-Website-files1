@@ -18,7 +18,8 @@ export default function HomePage() {
   const [showLoader, setShowLoader] = useState(true);
 
   return (
-    <div className="relative min-h-screen bg-[#050505] text-[#FAFAFA] selection:bg-[#FFD004] selection:text-black overflow-x-clip w-full max-w-[100vw]">      {/* 1. Logo Loader: Autoplays only on initial entry */}
+    <div className="relative min-h-screen bg-[#050505] text-[#FAFAFA] selection:bg-[#FFD004] selection:text-black overflow-x-clip w-full max-w-[100vw]">
+      {/* 1. Logo Loader: Autoplays only on initial entry */}
       {showLoader && (
         <LogoLoader
           onComplete={() => setShowLoader(false)}
@@ -41,7 +42,7 @@ export default function HomePage() {
           {/* Beat 3: Services Section (Pick Your BATTLE - 4 Cards + Artwork Icons + Bottom CTA) */}
           <ServicesSection />
 
-          {/* Beat 4: "How We Work" Process Section (Draggable Physics) */}
+          {/* Beat 4: "How We Work" Process Section (Scroll-driven transitions) */}
           <ProcessSection />
 
           {/* Beat 5: Final CTA (Desktop Canvas / Mobile Frosted Message Shield) */}
