@@ -18,8 +18,7 @@ export default function HomePage() {
   const [showLoader, setShowLoader] = useState(true);
 
   return (
-    <div className="relative min-h-screen bg-[#050505] text-[#FAFAFA] selection:bg-[#FFD004] selection:text-black overflow-x-hidden w-full max-w-[100vw]">
-      {/* 1. Logo Loader: Autoplays only on initial entry */}
+    <div className="relative min-h-screen bg-[#050505] text-[#FAFAFA] selection:bg-[#FFD004] selection:text-black overflow-x-clip w-full max-w-[100vw]">      {/* 1. Logo Loader: Autoplays only on initial entry */}
       {showLoader && (
         <LogoLoader
           onComplete={() => setShowLoader(false)}
@@ -32,7 +31,7 @@ export default function HomePage() {
 
       {/* 3. Scrollytelling Timeline (Driven by manual scroll) */}
       <SmoothScroll>
-        <main className="relative w-full flex flex-col items-center bg-[#050505] overflow-x-hidden">
+        <main className="relative w-full flex flex-col items-center bg-[#050505] overflow-x-clip">
           {/* Beat 1: Hook Sequence (Hook 1: Marketing Gets You Seen -> Hook 2: Branding gives people a reason to remember) */}
           <UnifiedHookSection />
 
