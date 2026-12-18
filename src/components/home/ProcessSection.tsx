@@ -221,10 +221,10 @@ export function ProcessSection({
     <section
       ref={sectionRef}
       id="process"
-      className="relative w-full h-[350vh] bg-[#050505] z-20"
+      className="relative w-full h-[280vh] bg-[#050505] z-20"
       data-name="how-we-work-scroll-process"
     >
-      <div className="sticky top-0 h-[100svh] min-h-[650px] w-full flex flex-col items-center justify-between py-10 sm:py-14 px-4 overflow-hidden">
+      <div className="sticky top-0 h-screen min-h-0 w-full flex flex-col items-center justify-between py-6 sm:py-10 px-4 overflow-hidden">
 
         {/* Section Header */}
         <div className="flex flex-col items-center text-center gap-2 max-w-[900px] z-30 pt-2">
